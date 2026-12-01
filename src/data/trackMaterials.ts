@@ -822,6 +822,14 @@ function recordingPasscode(cell: any): string {
   return match?.[1]?.trim() ?? '';
 }
 
+function normalizedAccessCode(value: string): string {
+  return value.trim().replace(/\s+/g, '').replace(/\.0$/, '');
+}
+
+function normalizedTrackName(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
+}
+
 async function loadLiveWorkbook(url: string) {
   const response = await fetch(`${url}&updated=${Date.now()}`, {cache: 'no-store'});
   if (!response.ok) throw new Error(`Google Sheets export returned ${response.status}`);
@@ -834,6 +842,9 @@ async function loadLiveWorkbook(url: string) {
 export async function validateTrackAccessCode(trackSlug: string, submittedCode: string): Promise<CohortKey | null> {
   const expectedTrack = trackSheetNames[trackSlug];
   if (!expectedTrack) return null;
+  const expectedTrackKey = normalizedTrackName(expectedTrack);
+  const submittedCodeKey = normalizedAccessCode(submittedCode);
+  if (!submittedCodeKey) return null;
   const sources: Array<{cohort: CohortKey; url: string; sheet: string; trackColumn: number; codeColumn: number}> = [
     {cohort: 'arabic', url: arabicCodesWorkbookUrl, sheet: 'Attendance Logs', trackColumn: 4, codeColumn: 2},
     {cohort: 'original', url: codesWorkbookUrl, sheet: 'All Tracks', trackColumn: 1, codeColumn: 3},
@@ -846,9 +857,10 @@ export async function validateTrackAccessCode(trackSlug: string, submittedCode: 
       if (!sheet) throw new Error(`The ${source.sheet} sheet is missing.`);
       for (let rowNumber = 2; rowNumber <= sheet.actualRowCount; rowNumber += 1) {
         const row = sheet.getRow(rowNumber);
-        const track = normalizedCellText(row.getCell(source.trackColumn));
-        const code = normalizedCellText(row.getCell(source.codeColumn)).replace(/\.0$/, '');
-        if (track === expectedTrack && code === submittedCode.trim()) return source.cohort;
+        const track = normalizedTrackName(normalizedCellText(row.getCell(source.trackColumn)));
+        const code = normalizedAccessCode(normalizedCellText(row.getCell(source.codeColumn)));
+        // Every participant recorded for the track is eligible, regardless of how many sessions they attended.
+        if (track === expectedTrackKey && code === submittedCodeKey) return source.cohort;
       }
     } catch (error) {
       sourceFailures += 1;
@@ -856,7 +868,7 @@ export async function validateTrackAccessCode(trackSlug: string, submittedCode: 
     }
   }
   if (sourceFailures === sources.length) {
-    const bytes = new TextEncoder().encode(submittedCode.trim());
+    const bytes = new TextEncoder().encode(submittedCodeKey);
     const digest = await crypto.subtle.digest('SHA-256', bytes);
     const hash = Array.from(new Uint8Array(digest)).map(value => value.toString(16).padStart(2, '0')).join('');
     return (localAccessCodeHashes[trackSlug] ?? []).includes(hash) ? 'original' : null;
