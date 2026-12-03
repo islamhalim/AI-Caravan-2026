@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isRegistrationAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'islamhalim@ieee.org'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /student-identity-documents/{teamId}/{fileName} {
+      allow create: if request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType in [
+          'application/pdf', 'image/jpeg', 'image/png'
+        ];
+      allow read, delete: if isRegistrationAdmin();
+      allow update: if false;
+    }
+  }
+}

@@ -48,5 +48,25 @@ service cloud.firestore {
       allow update: if isRegistrationAdmin()
         && request.resource.data.email == resource.data.email;
     }
+
+    match /student-competitions-2026/{teamId} {
+      allow create: if !exists(/databases/$(database)/documents/student-competitions-2026/$(teamId))
+        && request.resource.data.programYear == 2026
+        && request.resource.data.consent == true
+        && request.resource.data.email is string
+        && request.resource.data.name is string
+        && request.resource.data.teamName is string
+        && request.resource.data.teamSize is int
+        && request.resource.data.teamSize >= 2
+        && request.resource.data.teamSize <= 6
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == request.resource.data.teamSize
+        && request.resource.data.competitionType in [
+          'football-ai', 'cybersecurity-ai', 'innovation-exhibition'
+        ];
+      allow read, delete: if isRegistrationAdmin();
+      allow update: if isRegistrationAdmin()
+        && request.resource.data.email == resource.data.email;
+    }
   }
 }

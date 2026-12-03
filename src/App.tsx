@@ -3,6 +3,7 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } f
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from './components/config/firebase';
 import AdminRegistrations from './AdminRegistrations';
+import StudentCompetitions from './StudentCompetitions';
 import { getTeamProfileLink, partnerLinks } from './data/externalLinks';
 import { getTrackCurriculum } from './data/trackCurricula';
 import { loadTrackMaterials, validateTrackAccessCode, type CohortKey, type TrackMaterial } from './data/trackMaterials';
@@ -19,10 +20,10 @@ import {
 const nav = [
   ['Home', '/'], ['About', '/about'], ['Activities', '/activities'],
   ['Highlights', '/highlights'], ['Partners', '/partners'],
-  ['Timeline', '/timeline'], ['Team', '/team'], ['Track Registration', '/track-registration'], ['Summit Registration', '/registration'], ['Contact', '/contact']
+  ['Timeline', '/timeline'], ['Team', '/team'], ['Project Registration', '/student-registration'], ['Track Registration', '/track-registration'], ['Summit Registration', '/registration'], ['Contact', '/contact']
 ];
 
-const countries = [
+export const countries = [
   'Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Costa Rica','Côte d’Ivoire','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Republic of the Congo','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','São Tomé and Príncipe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Türkiye','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'
 ];
 
@@ -571,4 +572,4 @@ function Contact() { return <><PageHero eyebrow="Contact" title="Let’s move pr
 
 function NotFound(){ return <section className="not-found"><span>404</span><h1>This stop is not on the route.</h1><Link className="btn primary" to="/">Return home</Link></section> }
 
-export default function App(){ return <BrowserRouter><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/activities" element={<ActivitiesPage/>}/><Route path="/activities/:trackSlug" element={<TrackDetails/>}/><Route path="/track-registration" element={<TrackRegistration/>}/><Route path="/highlights" element={<Highlights/>}/><Route path="/partners" element={<Partners/>}/><Route path="/timeline" element={<Timeline/>}/><Route path="/team" element={<Team/>}/><Route path="/registration" element={<Registration/>}/><Route path="/admin/registrations" element={<AdminRegistrations/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></BrowserRouter> }
+export default function App(){ return <BrowserRouter><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/activities" element={<ActivitiesPage/>}/><Route path="/activities/:trackSlug" element={<TrackDetails/>}/><Route path="/student-registration" element={<StudentCompetitions/>}/><Route path="/track-registration" element={<TrackRegistration/>}/><Route path="/highlights" element={<Highlights/>}/><Route path="/partners" element={<Partners/>}/><Route path="/timeline" element={<Timeline/>}/><Route path="/team" element={<Team/>}/><Route path="/registration" element={<Registration/>}/><Route path="/admin/registrations" element={<AdminRegistrations/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></BrowserRouter> }
