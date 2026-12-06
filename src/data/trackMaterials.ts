@@ -827,7 +827,18 @@ function normalizedAccessCode(value: string): string {
 }
 
 function normalizedTrackName(value: string): string {
-  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
+  const normalized = value
+    .trim()
+    .replace(/[\u2010-\u2015_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLocaleLowerCase('en');
+
+  // The live attendance workbook contains a small number of otherwise valid
+  // Administrator-track records entered as "AI Administration". Treat that
+  // label as the same track so every participant with recorded attendance can
+  // use their assigned code, even if they attended only one session.
+  if (normalized === 'ai administration') return 'ai administrator';
+  return normalized;
 }
 
 async function loadLiveWorkbook(url: string) {
