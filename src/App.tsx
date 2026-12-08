@@ -288,8 +288,19 @@ function Home() {
       {name:'Mohamed Rawidean',title:'MGAB Vice Chair (Geographic Activities), IEEE Computer Society',photo:'mohamed-kasim.jpg'},
       {name:'Adel S. Elmaghraby',title:'Director of Research and Innovation, University of Louisville',photo:'adel.jpg'},
       {name:'George J. Proeller',title:'Chair, Distinguished Contributor Program, IEEE Computer Society',photo:'George J. Proeller .jpg'},
-      {name:'Islam Tharwat Abdel Halim',title:'Regional Coordinator and Founder, AI Caravan',photo:'islam-tharwat.jpg'}
-    ] as {name:string;title:string;photo?:string}[]).map(speaker=><article key={speaker.name}><div className="summit-speaker-photo"><Photo src={speaker.photo} alt={speaker.name}/></div><div><h3>{speaker.name}</h3><p>{speaker.title}</p></div></article>)}</div></section>
+      {name:'Islam Tharwat Abdel Halim',title:'Regional Coordinator and Founder, AI Caravan',photo:'islam-tharwat.jpg'},
+      {name:'Caroline Ling Li',title:"Professor in Biomedical Engineering, City St George's, University of London",photo:'caroline-li-200x267.jpg'},
+      {name:'Rodrigo Martins',title:'Professor, Materials Science Department, NOVA FCT, Portugal',link:'https://docentes.fct.unl.pt/rfpm'},
+      {name:'Samir I. Shaheen',title:'Professor of Computer Engineering and Chair, IEEE Egypt Computer Society Chapter',photo:'Samir.jpg'},
+      {name:'Ahmed Madian',title:'Chairman, IEEE Egypt Section',photo:'AhmedMadian.jpeg'},
+      {name:'Ahmed Hazem El-Mahdy',title:'Dean, School of Information Technology and Computer Science, Nile University',photo:'mahdy.jpg'},
+      {name:'Mousa Tawfiq AL-Akhras',title:'Associate Professor of Artificial Intelligence and Computer Information Systems, University of Jordan',photo:'Mousa Al-Akhras.jpeg'},
+      {name:'Hadeer Ehab Barakat',title:'Assistant Professor, British University in Egypt',photo:'HadeerEhab.jpg'},
+      {name:'Khaled Khnissi',title:'Researcher in Robotics and AI, ENSIT, Tunisia',photo:'khaled.jpg'},
+      {name:'Eslam Moussa',title:'Founder and CEO, TENET Information Technology',photo:'IslamMousa.jpg'},
+      {name:'Passent M. ElKafrawy',title:'Professor of Artificial Intelligence, College of Engineering, Effat University',photo:'Passent-Elkafrawy.webp'},
+      {name:'Sherin M. Youssef',title:'Professor and Head of Computer Engineering Program, AASTMT',photo:'MyPhoto-SherinYoussef-IMG-20220224-WA0014-200x200.jpg'}
+    ] as {name:string;title:string;photo?:string;link?:string}[]).map(speaker=><article key={speaker.name}><div className="summit-speaker-photo"><Photo src={speaker.photo} alt={speaker.name}/></div><div>{speaker.link?<a className="summit-speaker-link" href={speaker.link} target="_blank" rel="noopener noreferrer"><h3>{speaker.name}</h3><ExternalLink/></a>:<h3>{speaker.name}</h3>}<p>{speaker.title}</p></div></article>)}</div></section>
 
     <section className="section summit-agenda" id="summit-program"><div className="container"><div className="section-heading"><span className="eyebrow light">Tentative agenda</span><h2>Three days of ideas, exchange, and impact.</h2><p>Activities and timings remain subject to final confirmation.</p></div><div className="summit-agenda-days">
       <article><div className="agenda-day-heading"><span>Day 1</span><time>16 December</time><h3>Opening, keynotes, and industry dialogue</h3></div><ul><li><time>11:00 AM–1:00 PM</time><span>Check-in and registration</span></li><li><time>1:00–2:00 PM</time><span>Opening and welcoming remarks</span></li><li><time>2:00–2:30 PM</time><span>MoUs signing and partners recognition</span></li><li><time>2:30–3:30 PM</time><span>Keynote speeches</span></li><li><time>3:30–4:00 PM</time><span>Break</span></li><li><time>4:00–5:00 PM</time><span>Panel: The impact of artificial intelligence on students’ academic development</span></li><li><time>5:00–6:00 PM</time><span>Panel: Artificial intelligence—economic impact, opportunities, challenges, and implications for policy</span></li><li><time>6:00–7:00 PM</time><span>Panel: The role of AI in different industries</span></li><li><time>7:00–8:00 PM</time><span>Networking</span></li></ul></article>
