@@ -2,6 +2,9 @@ const caravanLinkedIn = 'https://www.linkedin.com/company/ieee-computer-society-
 
 const teamProfileLinks:Record<string,string> = {
   'Andrew Seely': 'https://www.computer.org/profiles/andrew-seely',
+  'Cecilia Metra': 'https://www.unibo.it/sitoweb/cecilia.metra',
+  'Erika Ross Ellison': 'https://www.linkedin.com/in/rosserika',
+  'Elvira Fortunato': 'https://novaresearch.unl.pt/en/persons/elvira-maria-correia-fortunato/',
   'Cyril Onwubiko': 'https://www.computer.org/profiles/cyril-onwubiko',
   'Yuhong Liu': 'https://www.computer.org/profiles/yuhong-liu',
   'Eric Berkowitz': 'https://www.linkedin.com/in/ericberkowitz',
@@ -14,6 +17,7 @@ const teamProfileLinks:Record<string,string> = {
   'Islam Tharwat Abdel Halim': 'https://nu.edu.eg/academic-staff/dr-islam-tharwat',
   'Ahmed M. Darwish': 'https://www.amdarwish.com/',
   'Ahmed Hazem El-Mahdy': 'https://www.nu.edu.eg/academic-staff/prof-ahmed-hazem-el-mahdy',
+  'Ahmed Madian': 'https://www.nu.edu.eg/academic-staff/prof-ahmed-h-madian',
   'Kostas Karpouzis': 'https://kkarpou.github.io/',
   'Reyhan Aydogan': 'https://faculty.ozyegin.edu.tr/reyhanaydogan/',
   'AbdEl-Monem El-Sharkawy': 'https://www.linkedin.com/in/abdel-monem-el-sharkawy-phd-256b84a',
@@ -42,6 +46,7 @@ const teamProfileLinks:Record<string,string> = {
   'Sean Bin Yang': 'https://vbn.aau.dk/en/persons/sean-bin-yang-2/',
   'Thamir Qadah': 'https://uqu.edu.sa/en/tmqadah/App/CV',
   'Caroline Ling Li': 'https://researchcentres.citystgeorges.ac.uk/biomedical-engineering/people',
+  'Rodrigo Martins': 'https://docentes.fct.unl.pt/rfpm',
   'Walid Al-Atabany': 'https://nu.edu.eg/academic-staff/prof-walid-al-atabany',
   'Reginald Ogu': 'https://legacy.futo.edu.ng/engr-dr-r-e-ogu/',
   'Francesco Flammini': 'https://www.supsi.ch/en/francesco-flammini',
