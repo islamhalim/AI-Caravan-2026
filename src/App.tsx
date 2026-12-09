@@ -291,16 +291,20 @@ function Home() {
       {name:'Islam Tharwat Abdel Halim',title:'Regional Coordinator and Founder, AI Caravan',photo:'islam-tharwat.jpg'},
       {name:'Caroline Ling Li',title:"Professor in Biomedical Engineering, City St George's, University of London",photo:'caroline-li-200x267.jpg'},
       {name:'Rodrigo Martins',title:'Professor, Materials Science Department, NOVA FCT, Portugal',photo:'rodrigo_2016.jpg'},
+      {name:'Ahmed Hazem El-Mahdy',title:'Dean, School of Information Technology and Computer Science, Nile University',photo:'mahdy.jpg'},
       {name:'Samir I. Shaheen',title:'Professor of Computer Engineering and Chair, IEEE Egypt Computer Society Chapter',photo:'Samir.jpg'},
+      {name:'Ahmed N. Tantawy',title:'Founding Director, Applied Innovation Center, Ministry of Communications and Information Technology',photo:'tantawy.jpg'},
+      {name:'Khaled Ezzat Ahmed Negm',title:'ICT Minister Advisor for Digital Governance, Ministry of Communications and Information Technology',photo:'KhaledNegm.png'},
       {name:'Ahmed Madian',title:'Chairman, IEEE Egypt Section',photo:'AhmedMadian.jpeg'},
       {name:'Atef El Fekky',title:'CEO, Digital Arrow, Egypt',photo:'Atef.webp'},
-      {name:'Ahmed Hazem El-Mahdy',title:'Dean, School of Information Technology and Computer Science, Nile University',photo:'mahdy.jpg'},
       {name:'Mousa Tawfiq AL-Akhras',title:'Associate Professor of Artificial Intelligence and Computer Information Systems, University of Jordan',photo:'Mousa Al-Akhras.jpeg'},
       {name:'Hadeer Ehab Barakat',title:'Assistant Professor, British University in Egypt',photo:'HadeerEhab.jpg'},
       {name:'Khaled Khnissi',title:'Researcher in Robotics and AI, ENSIT, Tunisia',photo:'khaled.jpg'},
       {name:'Eslam Moussa',title:'Founder and CEO, TENET Information Technology',photo:'IslamMousa.jpg'},
       {name:'Passent M. ElKafrawy',title:'Professor of Artificial Intelligence, College of Engineering, Effat University',photo:'Passent-Elkafrawy.webp'},
-      {name:'Sherin M. Youssef',title:'Professor and Head of Computer Engineering Program, AASTMT',photo:'MyPhoto-SherinYoussef-IMG-20220224-WA0014-200x200.jpg'}
+      {name:'Sherin M. Youssef',title:'Professor and Head of Computer Engineering Program, AASTMT',photo:'MyPhoto-SherinYoussef-IMG-20220224-WA0014-200x200.jpg'},
+      {name:'Noha Gamal',title:'Assistant Professor, Co-Director of the Computer Science Program and Associate Researcher, Nile University',photo:'noha-gamal.png'},
+      {name:'Samar M. Nour',title:'Assistant Professor of Computer Engineering and Artificial Intelligence, Badr University in Cairo',photo:'samarnour.jpg'}
     ] as {name:string;title:string;photo?:string}[]).map(speaker=>{const profileLink=getTeamProfileLink(speaker.name);return <article key={speaker.name}><a className="summit-speaker-photo" href={profileLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${speaker.name}'s profile`}><Photo src={speaker.photo} alt={speaker.name}/></a><div><a className="summit-speaker-link" href={profileLink} target="_blank" rel="noopener noreferrer"><h3>{speaker.name}</h3><ExternalLink/></a><p>{speaker.title}</p></div></article>})}</div></section>
 
     <section className="section summit-agenda" id="summit-program"><div className="container"><div className="section-heading"><span className="eyebrow light">Tentative agenda</span><h2>Three days of ideas, exchange, and impact.</h2><p>Activities and timings remain subject to final confirmation.</p></div><div className="summit-agenda-days">
