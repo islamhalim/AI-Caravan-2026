@@ -308,8 +308,8 @@ function Home() {
       {name:'Sherin M. Youssef',title:'Professor and Head of Computer Engineering Program, AASTMT',photo:'MyPhoto-SherinYoussef-IMG-20220224-WA0014-200x200.jpg'},
       {name:'Passent M. ElKafrawy',title:'Professor of Artificial Intelligence, College of Engineering, Effat University',photo:'Passent-Elkafrawy.webp'},
       {name:'Khaled Khnissi',title:'Researcher in Robotics and AI, ENSIT, Tunisia',photo:'khaled.jpg'},
-      {name:'Noha Gamal',title:'Assistant Professor, Co-Director of the Computer Science Program and Associate Researcher, Nile University',photo:'noha-gamal.png'},
       {name:'Samar M. Nour',title:'Assistant Professor of Computer Engineering and Artificial Intelligence, Badr University in Cairo',photo:'samarnour.jpg'},
+      {name:'Noha Gamal',title:'Assistant Professor, Co-Director of the Computer Science Program and Associate Researcher, Nile University',photo:'noha-gamal.png'},
       {name:'Tamer Arafa',title:'Associate Professor and Acting CIO, Nile University',photo:'whatsapp_image_2025-02-01_at_8.32.13_am.jpeg'},
       {name:'Ahmed Saleh',title:'Executive Director, Innovation and Entrepreneurship Center, Nile University',photo:'AhmedSaleh.png'},
       {name:'Mohamed Abd Elfattah',title:'Associate Professor of Computer Science, MET, Mansoura, Egypt',photo:'Mohamed Abd Elfattah.jpeg'}
