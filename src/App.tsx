@@ -163,7 +163,7 @@ const regionalExperts = experts.filter(person => !advisoryBoardNames.includes(pe
 const excom:Person[]=[
   {name:'Amr Nabih Riyad',title:'Content & Documentation Lead',photo:'amrjpg.jpg',affiliation:'Egypt'},
   {name:'Taieb jemal',title:'Training Program Lead',photo:'taieb.jpg',affiliation:'Tunisia'},
-  {name:'Mohamed Ahmed Abdalfattah Mahmoud Abozeid',title:'Executive Committee Member',photo:'Mohamed-Ahmed-Abdalfattah-Mahmoud-Abozeid.jpeg',affiliation:'AI Caravan ExCom'},
+  {name:'Mohamed Ahmed Abdalfattah Mahmoud Abozeid',title:'Executive Committee Member',photo:'Mohamed-Ahmed-Abdalfattah-Mahmoud-Abozeid-2026-12-11.jpeg',affiliation:'AI Caravan ExCom'},
   {name:'Esraa Elhossieny',photo:'esraa.jpg',affiliation:'Egypt'},
   {name:'Mohamed Zouari',title:'Media Lead',photo:'zouri.jpg',affiliation:'Tunisia'},
   {name:'Mohamed SaidSalah Hassan',title:'Partnerships & Sponsorships Lead',photo:'042A3056.jpg',affiliation:'Egypt'},
