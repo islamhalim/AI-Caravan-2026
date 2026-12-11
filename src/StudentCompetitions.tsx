@@ -2,7 +2,7 @@ import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { ref, uploadBytes } from 'firebase/storage';
-import { ArrowRight, BrainCircuit, CheckCircle2, Code2, Lightbulb, Send, ShieldCheck, Trophy, Users } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CheckCircle2, Send, ShieldCheck, Trophy, Users } from 'lucide-react';
 import { db, storage } from './components/config/firebase';
 import { countries } from './App';
 import './student-competitions.css';
@@ -18,22 +18,6 @@ const competitionOptions = [
     description:'Develop an AI-powered solution for football performance, coaching, scouting, officiating, fan engagement, safety, or operations.',
     icon:Trophy,
     accent:'green',
-  },
-  {
-    key:'cybersecurity-ai' as const,
-    name:'AI in Cybersecurity Hackathon',
-    shortName:'Cybersecurity AI',
-    description:'Design a responsible AI solution that strengthens prevention, detection, investigation, response, awareness, or digital resilience.',
-    icon:ShieldCheck,
-    accent:'blue',
-  },
-  {
-    key:'innovation-exhibition' as const,
-    name:'AI Innovation Exhibition',
-    shortName:'Innovation Exhibition',
-    description:'Showcase a working AI-based project, prototype, research demonstrator, or socially impactful innovation to the regional community.',
-    icon:Lightbulb,
-    accent:'orange',
   },
 ];
 
@@ -63,6 +47,7 @@ export default function StudentCompetitions(){
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(isClosed){setStatus('error');setMessage('Project registration closed on 10 December 2026 at 11:59 PM Cairo time.');return;}
+    if(selected!=='football-ai'){setStatus('error');setMessage('New project registrations are currently accepted for KORATECH only.');return;}
     const formElement=event.currentTarget;
     const form=new FormData(formElement);
     const leaderEmail=members[0].email.trim().toLowerCase();
@@ -92,11 +77,11 @@ export default function StudentCompetitions(){
   }
 
   return <>
-    <section className="student-competition-hero"><div className="container"><span className="eyebrow light">Student challenges · AI Caravan Summit</span><h1>Build together. Compete responsibly. Showcase what AI can do.</h1><p>Team registrations are open for high-school students, university students, graduate students, and recent graduates. Choose one challenge or present your AI innovation to the regional community.</p><div className="student-hero-facts"><span><Users/><b>2–6</b><small>members per team</small></span><span><Trophy/><b>17–18 Dec</b><small>competition days</small></span><span><BrainCircuit/><b>Cairo</b><small>AI Caravan Summit</small></span><span><CheckCircle2/><b>10 Dec</b><small>registration deadline</small></span></div></div></section>
-    <section className="section container competition-intro"><div className="section-heading"><span className="eyebrow">Choose your opportunity</span><h2>Two hackathons. One innovation exhibition.</h2><p>Teams may submit one application for the option that best matches their project and interests.</p></div><div className="competition-card-grid">{competitionOptions.map(option=>{const Icon=option.icon;return <button type="button" key={option.key} className={`${option.accent} ${selected===option.key?'selected':''}`} onClick={()=>setSelected(option.key)}><span className="competition-icon"><Icon/></span><small>{option.key==='innovation-exhibition'?'Project showcase':'Hackathon'}</small><h3>{option.name}</h3><p>{option.description}</p><b>{selected===option.key?<><CheckCircle2/> Selected</>:<>Choose this option <ArrowRight/></>}</b></button>})}</div></section>
+    <section className="student-competition-hero"><div className="container"><span className="eyebrow light">Student challenge · AI Caravan Summit</span><h1>Build together. Compete responsibly. Transform football with AI.</h1><p>Team registration is currently available only for KORATECH, the AI in Football Hackathon, for high-school students, university students, graduate students, and recent graduates.</p><div className="student-hero-facts"><span><Users/><b>2–6</b><small>members per team</small></span><span><Trophy/><b>17–18 Dec</b><small>competition days</small></span><span><BrainCircuit/><b>Cairo</b><small>AI Caravan Summit</small></span><span><CheckCircle2/><b>10 Dec</b><small>registration deadline</small></span></div></div></section>
+    <section className="section container competition-intro"><div className="section-heading"><span className="eyebrow">Open project registration</span><h2>KORATECH — AI in Football Hackathon</h2><p>New project submissions are being accepted for KORATECH only.</p></div><div className="competition-card-grid">{competitionOptions.map(option=>{const Icon=option.icon;return <button type="button" key={option.key} className={`${option.accent} selected`} onClick={()=>setSelected(option.key)}><span className="competition-icon"><Icon/></span><small>Hackathon</small><h3>{option.name}</h3><p>{option.description}</p><b><CheckCircle2/> Registration available</b></button>})}</div></section>
     <section className="section soft"><div className="container student-registration-layout"><aside><span className="eyebrow">Team application</span><h2>{selectedCompetition.name}</h2><p>{selectedCompetition.description}</p><div className="student-guidance"><h3>Before you submit</h3>{['Form a team of 2–6 eligible students or graduate students.','Nominate one member as the primary team leader and contact.','Describe the problem, proposed AI approach, and expected value clearly.','Provide links only when they are ready for reviewers to access.'].map(item=><span key={item}><CheckCircle2/>{item}</span>)}</div><Link className="text-link" to="/contact">Ask the Caravan team a question <ArrowRight/></Link></aside>
       <form className="registration-form student-competition-form" onSubmit={submit}><div className="form-heading"><span>{selectedCompetition.shortName}</span><h2>Register your team</h2><p>{isClosed?'Project registration closed on 10 December 2026.':'Fields marked * are required. Registration closes 10 December 2026 at 11:59 PM Cairo time.'}</p></div><div className={`project-deadline ${isClosed?'closed':''}`}><strong>{isClosed?'Registration closed':'Registration open'}</strong><span>{isClosed?'The application deadline has passed.':'Submit your complete team application by 10 December 2026.'}</span></div>
-        <label>Competition or exhibition *<select value={selected} onChange={event=>setSelected(event.target.value as CompetitionKey)}>{competitionOptions.map(option=><option value={option.key} key={option.key}>{option.name}</option>)}</select></label>
+        <label>Project competition *<select value={selected} onChange={event=>setSelected(event.target.value as CompetitionKey)}>{competitionOptions.map(option=><option value={option.key} key={option.key}>{option.name}</option>)}</select></label>
         <div className="form-row"><label>Team name *<input name="teamName" required maxLength={100}/></label><label>Number of team members *<select value={teamSize} onChange={event=>resizeTeam(Number(event.target.value))}>{[2,3,4,5,6].map(size=><option value={size} key={size}>{size} members</option>)}</select></label></div>
         <div className="form-row"><label>Team country *<select name="country" required defaultValue=""><option value="" disabled>Select country</option>{countries.map(country=><option key={country}>{country}</option>)}</select></label><label>School, university, or institution *<input name="institution" required/></label></div>
         <fieldset className="team-members"><legend>Team members</legend><p>The first participant is the team leader and primary contact. Every member must provide a phone number and one identity document.</p>{members.map((member,index)=><div className="team-member-card" key={index}><div className="team-member-heading"><strong>{index===0?'Team leader':`Team member ${index+1}`}</strong><span>{index+1} of {teamSize}</span></div><div className="form-row"><label>Full name *<input required value={member.name} onChange={event=>updateMember(index,'name',event.target.value)} autoComplete={index===0?'name':'off'}/></label><label>Email address *<input required type="email" value={member.email} onChange={event=>updateMember(index,'email',event.target.value)} autoComplete={index===0?'email':'off'}/></label></div><div className="form-row"><label>Phone number *<input required type="tel" value={member.phone} onChange={event=>updateMember(index,'phone',event.target.value)} autoComplete={index===0?'tel':'off'}/></label><label>Academic status *<select required value={member.academicStatus} onChange={event=>updateMember(index,'academicStatus',event.target.value)}><option value="" disabled>Select status</option><option>High-school student</option><option>Undergraduate student</option><option>Graduate student</option><option>Recent graduate</option></select></label></div><label>School, university, or institution *<input required value={member.institution} onChange={event=>updateMember(index,'institution',event.target.value)}/></label><label className="identity-upload">National ID or birth certificate *<input required type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={event=>updateMember(index,'identityFile',event.target.files?.[0]||null)}/><small>Private PDF, JPG, or PNG · Maximum 5 MB. Use a birth certificate when a national ID is not available.</small></label></div>)}</fieldset>
