@@ -52,7 +52,7 @@ const teamProfileLinks:Record<string,string> = {
   'Rodrigo Martins': 'https://docentes.fct.unl.pt/rfpm',
   'Walid Al-Atabany': 'https://nu.edu.eg/academic-staff/prof-walid-al-atabany',
   'Nada Ashraf': 'https://eg.linkedin.com/in/nada-sharaf-0b224a61',
-  'Amal El Gammal': 'https://www.eui.edu.eg/member/dr-amal-elgammal',
+  'Ahmed Helal': 'https://korastats.com/en/hub',
   'Ahmed Saleh': 'https://eg.linkedin.com/in/ahmed-a-saleh',
   'Mohamed Abd Elfattah': 'https://www.linkedin.com/in/mohamed-abd-elfattah-680482174/',
   'Reginald Ogu': 'https://legacy.futo.edu.ng/engr-dr-r-e-ogu/',

@@ -300,7 +300,7 @@ function Home() {
       {name:'Walid Al-Atabany',title:'Associate Dean for Undergraduate Programs and Director, Centre for Informatics, Nile University',photo:'Walid Al-Atabany.png'},
       {name:'Batoul Rida Haidar',title:'Assistant Professor of Computer Science and Artificial Intelligence, Coventry University Egypt',photo:'BatoulHaidar.jpeg'},
       {name:'Nada Ashraf',title:'Lecturer, Faculty of Informatics and Computer Science, German International University',photo:'nadasharaf.PNG'},
-      {name:'Amal El Gammal',title:'Head of Software Engineering Department, Egypt University of Informatics',photo:'amal-elgammal.jpeg'},
+      {name:'Ahmed Helal',title:'Head of KoraStats Education Hub',photo:'Ahmed-Helal.jpg'},
       {name:'AbdEl-Monem El-Sharkawy',title:'Chairman, National Academy of Information Technology for Persons with Disabilities',photo:'AbdEl-Monem.jpg'},
       {name:'Atef El Fekky',title:'CEO, Digital Arrow, Egypt',photo:'Atef.webp'},
       {name:'Khaled Ezzat Ahmed Negm',title:'ICT Minister Advisor for Digital Governance, Ministry of Communications and Information Technology',photo:'KhaledNegm.png'},
