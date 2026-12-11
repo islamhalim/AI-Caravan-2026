@@ -298,10 +298,8 @@ function Home() {
       {name:'Mousa Tawfiq AL-Akhras',title:'Associate Professor of Artificial Intelligence and Computer Information Systems, University of Jordan',photo:'Mousa Al-Akhras.jpeg'},
       {name:'Hadeer Ehab Barakat',title:'Assistant Professor, British University in Egypt',photo:'HadeerEhab.jpg'},
       {name:'Eslam Moussa',title:'Founder and CEO, TENET Information Technology',photo:'IslamMousa.jpg'},
-      {name:'Walid Al-Atabany',title:'Associate Dean for Undergraduate Programs and Director, Centre for Informatics, Nile University',photo:'Walid Al-Atabany.png'},
       {name:'Batoul Rida Haidar',title:'Assistant Professor of Computer Science and Artificial Intelligence, Coventry University Egypt',photo:'BatoulHaidar.jpeg'},
       {name:'Nada Ashraf',title:'Lecturer, Faculty of Informatics and Computer Science, German International University',photo:'nadasharaf.PNG'},
-      {name:'Ahmed Helal',title:'Head of KoraStats Education Hub',photo:'Ahmed-Helal.jpg'},
       {name:'AbdEl-Monem El-Sharkawy',title:'Chairman, National Academy of Information Technology for Persons with Disabilities',photo:'AbdEl-Monem.jpg'},
       {name:'Atef El Fekky',title:'CEO, Digital Arrow, Egypt',photo:'Atef.webp'},
       {name:'Khaled Ezzat Ahmed Negm',title:'ICT Minister Advisor for Digital Governance, Ministry of Communications and Information Technology',photo:'KhaledNegm.png'},
@@ -313,7 +311,8 @@ function Home() {
       {name:'Noha Gamal',title:'Assistant Professor, Co-Director of the Computer Science Program and Associate Researcher, Nile University',photo:'noha-gamal.png'},
       {name:'Tamer Arafa',title:'Associate Professor and Acting CIO, Nile University',photo:'whatsapp_image_2025-02-01_at_8.32.13_am.jpeg'},
       {name:'Ahmed Saleh',title:'Executive Director, Innovation and Entrepreneurship Center, Nile University',photo:'AhmedSaleh.png'},
-      {name:'Mohamed Abd Elfattah',title:'Associate Professor of Computer Science, MET, Mansoura, Egypt',photo:'Mohamed Abd Elfattah.jpeg'}
+      {name:'Mohamed Abd Elfattah',title:'Associate Professor of Computer Science, MET, Mansoura, Egypt',photo:'Mohamed Abd Elfattah.jpeg'},
+      {name:'Ahmed Helal',title:'Head of KoraStats Education Hub',photo:'Ahmed-Helal.jpg'}
     ] as {name:string;title:string;photo?:string}[]).map(speaker=>{const profileLink=getTeamProfileLink(speaker.name);return <article key={speaker.name}><a className="summit-speaker-photo" href={profileLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${speaker.name}'s profile`}><Photo src={speaker.photo} alt={speaker.name}/></a><div><a className="summit-speaker-link" href={profileLink} target="_blank" rel="noopener noreferrer"><h3>{speaker.name}</h3><ExternalLink/></a><p>{speaker.title}</p></div></article>})}</div></section>
 
     <section className="section summit-agenda" id="summit-program"><div className="container"><div className="section-heading"><span className="eyebrow light">Tentative agenda</span><h2>Three days of ideas, exchange, and impact.</h2><p>Activities and timings remain subject to final confirmation.</p></div><div className="summit-agenda-days">
