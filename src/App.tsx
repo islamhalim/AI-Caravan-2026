@@ -297,7 +297,7 @@ function Home() {
       {name:'Mousa Tawfiq AL-Akhras',title:'Associate Professor of Artificial Intelligence and Computer Information Systems, University of Jordan',photo:'Mousa Al-Akhras.jpeg'},
       {name:'Hadeer Ehab Barakat',title:'Assistant Professor, British University in Egypt',photo:'HadeerEhab.jpg'},
       {name:'Eslam Moussa',title:'Founder and CEO, TENET Information Technology',photo:'IslamMousa.jpg'},
-      {name:'Walid Al-Atabany',title:'Associate Dean for Undergraduate Programs and Director, Centre for Informatics, Nile University',photo:'whatsapp_image_2022-12-20_at_11.46.00_pm.jpeg'},
+      {name:'Walid Al-Atabany',title:'Associate Dean for Undergraduate Programs and Director, Centre for Informatics, Nile University',photo:'Walid Al-Atabany.png'},
       {name:'Batoul Rida Haidar',title:'Assistant Professor of Computer Science and Artificial Intelligence, Coventry University Egypt',photo:'BatoulHaidar.jpeg'},
       {name:'Nada Ashraf',title:'Lecturer, Faculty of Informatics and Computer Science, German International University',photo:'nadasharaf.PNG'},
       {name:'Amal El Gammal',title:'Head of Software Engineering Department, Egypt University of Informatics',photo:'amal-elgammal.jpeg'},
