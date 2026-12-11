@@ -8,8 +8,7 @@ service firebase.storage {
     }
 
     match /student-identity-documents/{teamId}/{fileName} {
-      allow create: if request.time <= timestamp.value('2026-12-10T21:59:59Z')
-        && request.resource.size <= 5 * 1024 * 1024
+      allow create: if request.resource.size <= 5 * 1024 * 1024
         && request.resource.contentType in [
           'application/pdf', 'image/jpeg', 'image/png'
         ];

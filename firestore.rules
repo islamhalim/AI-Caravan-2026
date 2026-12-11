@@ -51,7 +51,6 @@ service cloud.firestore {
 
     match /student-competitions-2026/{teamId} {
       allow create: if !exists(/databases/$(database)/documents/student-competitions-2026/$(teamId))
-        && request.time <= timestamp.value('2026-12-10T21:59:59Z')
         && request.resource.data.programYear == 2026
         && request.resource.data.consent == true
         && request.resource.data.email is string

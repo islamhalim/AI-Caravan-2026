@@ -40,7 +40,8 @@ const competitionOptions = [
 const emptyMember = ():MemberDraft => ({name:'',email:'',phone:'',academicStatus:'',institution:'',identityFile:null});
 const allowedIdentityTypes=['application/pdf','image/jpeg','image/png'];
 const maximumIdentityFileSize=5*1024*1024;
-const projectRegistrationDeadline=new Date('2026-12-10T21:59:59Z'); // 10 December, 11:59 PM Cairo
+// Manual switch: submissions remain open while the published deadline announcement stays unchanged.
+const projectRegistrationOpen=true;
 
 export default function StudentCompetitions(){
   const [selected,setSelected]=useState<CompetitionKey>('football-ai');
@@ -49,7 +50,7 @@ export default function StudentCompetitions(){
   const [status,setStatus]=useState<'idle'|'sending'|'success'|'error'>('idle');
   const [message,setMessage]=useState('');
   const selectedCompetition=useMemo(()=>competitionOptions.find(option=>option.key===selected)!,[selected]);
-  const isClosed=Date.now()>projectRegistrationDeadline.getTime();
+  const isClosed=!projectRegistrationOpen;
 
   function resizeTeam(size:number){
     const safeSize=Math.min(6,Math.max(2,size));
